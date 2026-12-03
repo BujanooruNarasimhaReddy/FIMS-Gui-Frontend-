@@ -1,0 +1,576 @@
+# Knowledge Transfer Document — FMIS (Franchise MIS Portal)
+
+**Project Name:** ctopup2 (FMIS — Franchise Management Information System)
+**Client:** BSNL (Bharat Sanchar Nigam Limited) — Telecom
+**Developed By:** Pyro Group / SCM
+**Document Version:** 1.0
+**Last Updated:** September 2026
+
+---
+
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Tech Stack & Dependencies](#2-tech-stack--dependencies)
+3. [Project Structure](#3-project-structure)
+4. [Configuration & Environment](#4-configuration--environment)
+5. [Authentication Flow](#5-authentication-flow)
+6. [Application Routes](#6-application-routes)
+7. [Backend API Endpoints](#7-backend-api-endpoints)
+8. [Module-wise Breakdown](#8-module-wise-breakdown)
+9. [Deployment](#9-deployment)
+10. [Known Issues & Technical Debt](#10-known-issues--technical-debt)
+11. [Git History](#11-git-history)
+
+---
+
+## 1. Project Overview
+
+FMIS is a **React-based single-page application (SPA)** that serves as a **Franchise MIS Portal** for BSNL telecom franchise/dealer management. It enables dealers and franchisees to:
+
+- Recharge customer numbers
+- Manage wallet stocks and balances
+- View sales, commission, and stock reports
+- Handle SIM requests and inventory
+- Choose vanity/premium numbers
+- Approve various commission types (CAF, CBP, Deferred, FRC/STV, MNP, SIM Upgrade)
+- Reset dealer MPINs
+- Track transaction statuses
+
+The production deployment is at **`https://bsnl.fmis.co.in`**.
+
+---
+
+## 2. Tech Stack & Dependencies
+
+### Frontend Core
+| Technology | Version | Purpose |
+|---|---|---|
+| React | ^18.3.0 | UI framework |
+| react-router-dom | ^6.23.0 | Client-side routing |
+| react-scripts (CRA) | ^5.0.1 | Build toolchain |
+
+### UI Libraries
+| Technology | Version | Purpose |
+|---|---|---|
+| Bootstrap | ^5.3.3 | CSS framework |
+| react-bootstrap | ^2.10.2 | Bootstrap React components |
+| @fortawesome/react-fontawesome | ^0.2.3 | Icons |
+
+### Data & Networking
+| Technology | Version | Purpose |
+|---|---|---|
+| axios | ^1.11.0 | HTTP client (primary) |
+| ajv / ajv-keywords | ^8.17.1 / ^5.1.0 | JSON schema validation |
+
+### Charts
+| Technology | Version | Purpose |
+|---|---|---|
+| apexcharts / react-apexcharts | ^5.3.3 / ^1.7.0 | ApexCharts (primary) |
+| chart.js / react-chartjs-2 | ^4.5.0 / ^5.2.0 | Chart.js (legacy/secondary) |
+
+---
+
+## 3. Project Structure
+
+```
+fmis/
+├── public/
+│   ├── config.json              # Runtime API base URLs (11 services)
+│   ├── index.html               # SPA entry — title "Franchise MIS", accent #fc692a
+│   └── favicon.ico
+├── src/
+│   ├── index.js                 # React DOM render entry
+│   ├── App.js                   # Route definitions & auth gate
+│   ├── components/
+│   │   ├── configloader.js      # Async config getters for all 11 base URLs
+│   │   ├── OtpPopup.js          # Reusable OTP popup (send/validate/resend timer)
+│   │   │
+│   │   ├── Loginpage/           # Auth module
+│   │   │   ├── CtopupLogin.jsx      # Login (MSISDN + MPIN + OTP)
+│   │   │   ├── Forgotpassword.jsx   # Reset MPIN via OTP
+│   │   │   └── ChangePass.jsx       # (Commented out / legacy)
+│   │   │
+│   │   ├── Header/              # Desktop header with balance display
+│   │   ├── SubHeader/           # Route-aware heading + balance bar
+│   │   ├── Sidebar/             # Desktop sidebar navigation
+│   │   ├── MobileHeader/        # Mobile responsive header
+│   │   ├── MobileSubHeader/     # Mobile balance display
+│   │   ├── MobileSidebar/       # Mobile hamburger menu
+│   │   ├── Footer/              # Footer component
+│   │   │
+│   │   ├── Dashboard/           # Main dashboard (wallet balance display)
+│   │   ├── Recharge/            # Mobile recharge module
+│   │   ├── Chatbox/             # Chatbot integration (hardcoded IP, commented out)
+│   │   │
+│   │   ├── Reports/             # Reporting module
+│   │   │   ├── SalesReports.jsx
+│   │   │   ├── CommissionReports.jsx
+│   │   │   ├── StockReports.jsx
+│   │   │   ├── LowBalanceReport.jsx
+│   │   │   └── Changempin.jsx
+│   │   │
+│   │   ├── SelfCare/            # Dealer self-service
+│   │   │   ├── Transactionstatus.jsx
+│   │   │   ├── Dealerwalletstock.jsx
+│   │   │   ├── DealerMpinReset.jsx
+│   │   │   ├── FranchiseCommission.jsx  # (Static/stub — no API calls)
+│   │   │   └── All.jsx                   # Chain balance overview
+│   │   │
+│   │   ├── Wallet/              # Wallet & stock management
+│   │   │   ├── StockPurchase.jsx
+│   │   │   ├── StockCheck.jsx
+│   │   │   └── PaymentReceipt.jsx
+│   │   │
+│   │   ├── Sim/                 # SIM management
+│   │   │   ├── SimRequestInfo.jsx    # SIM request & allocation
+│   │   │   ├── SimInventory.jsx      # SIM inventory report
+│   │   │   ├── RegisterAutoRefill.jsx # Auto-refill registration
+│   │   │   └── VanitySale.jsx        # (Static/stub — no API calls)
+│   │   │
+│   │   ├── CommissionApprovals/ # Commission approval workflows
+│   │   │   ├── CAF.jsx               # Postpaid CAF approvals
+│   │   │   ├── Cbp.jsx               # CBP commission approvals
+│   │   │   ├── DifferApprovals.jsx   # Deferred commission approvals
+│   │   │   ├── FOS.jsx               # (Empty stub)
+│   │   │   ├── Frcstv.jsx            # FRC/STV commission approvals
+│   │   │   ├── MnpApprovals.jsx      # MNP commission approvals
+│   │   │   └── Simupgrade.jsx        # SIM upgrade commission approvals
+│   │   │
+│   │   ├── ApexCharts/          # ApexCharts-based dashboard charts
+│   │   └── BarChart/            # Chart.js-based bar charts
+│   │
+├── Dockerfile                   # Multi-stage: node:20-alpine → nginx:alpine
+├── nginx.conf                   # SPA fallback config
+├── package.json
+└── package-lock.json
+```
+
+---
+
+## 4. Configuration & Environment
+
+### Runtime Configuration (`public/config.json`)
+
+The app loads **all API base URLs at runtime** from `/config.json` — no hardcoded URLs in source (with one exception). This allows environment-specific configuration without rebuilding.
+
+| Config Key | Backend Service | Production URL |
+|---|---|---|
+| `router_url` | Franchise GUI API (reports, recharge, login) | `https://bsnl.fmis.co.in/ctopupfmis-reports-api` |
+| `db_url` | Masterdata DB API (OTP services) | `https://bsnl.fmis.co.in/ctopup-db-api` |
+| `wallet_url` | Wallet API (balance, check) | `https://bsnl.fmis.co.in/ctopup-wallet-api` |
+| `sim_url` | Choose Your Number API | `https://bsnl.fmis.co.in/ctopup-api-cymn` |
+| `Mnpurl` | MNP Commission API | `https://bsnl.fmis.co.in/ctopup-api-mnp-commission` |
+| `Frcurl` | FRC/STV Commission API | `https://bsnl.fmis.co.in/ctopup-api-frc-stv-commission` |
+| `Cbpurl` | CBP Commission API | `https://bsnl.fmis.co.in/ctopup-api-cbp-commission` |
+| `Deferredurl` | Deferred Commission API | `https://bsnl.fmis.co.in/ctopup-api-deferred-commission` |
+| `SimUpgradeurl` | SIM Upgrade Commission API | `https://bsnl.fmis.co.in/ctopup-api-sim-upgrade-commission` |
+| `Cafurl` | Postpaid CAF Commission API | `https://bsnl.fmis.co.in/ctopup-api-postpaid-caf-commission` |
+| `FOSurl` | FOS Commission API | `https://scmcommissions.pyrogroup.com/ctopup-api-fos-commission` |
+
+### Config Loader (`src/components/configloader.js`)
+
+Provides async getter functions for each URL key:
+- `getRouterUrl()`, `getDburl()`, `getWalleturl()`, `getSimurl()`
+- `getDifferurl()`, `getMnpurl()`, `getFrcurl()`, `getsimupgradeurl()`
+- `getcbpeurl()`, `getcafeurl()`, `getFOSurl()`
+
+Each performs `fetch('/config.json')` and caches the result.
+
+---
+
+## 5. Authentication Flow
+
+### Login Sequence
+
+```
+User enters MSISDN (10-digit) + MPIN (6-digit)
+          │
+          ▼
+POST {db_url}/sendOtp
+  Body: { msisdn, operation: "10069", topic: "Fmis_gui_Login" }
+          │
+          ▼
+OTP Popup displayed (6-digit, 60s resend timer)
+          │
+          ▼
+POST {db_url}/validateOtp?otp=XXXXXX&operation=10069&msisdn=XXXXXXXXXX
+          │
+          ├── Success → POST {router_url}/franchiseLogin
+          │              Body: { ctopup_msisdn, mpin }
+          │              → Stores user data in localStorage
+          │              → Redirects to /Dashboard
+          │
+          └── Failure → Error message displayed
+```
+
+### localStorage Keys Written on Login
+
+| Key | Value | Purpose |
+|---|---|---|
+| `isLoggedIn` | `"true"` | Auth gate (checked in App.js) |
+| `userInfo` | JSON object | Full user profile |
+| `ctopupmsisdn` | String | Logged-in user's MSISDN |
+| `ctopupbalance` | JSON | Wallet balance |
+| `cbpbalance` | JSON | CBP balance |
+| `category` | String | User category/type |
+| `firstname` | String | User's first name |
+| `circleId` | String | Circle identifier |
+| `login_response` | Raw | Full login API response |
+| `savedMsisdn` | String | Remember Me — MSISDN |
+| `savedMpin` | String | Remember Me — MPIN |
+
+### Forgot Password Flow
+
+1. User enters MSISDN
+2. `POST {db_url}/sendOtp` (topic: `forgot_Password`)
+3. Validate OTP via `POST {db_url}/validateOtp`
+4. `POST {router_url}/changeMpin` with `{ newMpin, conformNewMpin, ctopupMsisdn }`
+
+### Logout
+
+- `POST {router_url}/franchiseLogout?ctopupmsisdn=...`
+- Clears all localStorage **except** `savedMsisdn` and `savedMpin` (Remember Me)
+- Redirects to `/` (login page)
+
+### OTP Reuse Pattern
+
+The OTP send/validate mechanism is reused across multiple screens with different `topic` values:
+
+| Topic | Screen |
+|---|---|
+| `Fmis_gui_Login` | Login |
+| `forgot_Password` | Forgot Password |
+| `Recharge` | Recharge |
+| `Change_Mpin` | Change MPIN |
+| `Dealer_Wallet_Stock` | Dealer Wallet Stock |
+| `Dealer_Mpin_Reset` | Dealer MPIN Reset |
+
+---
+
+## 6. Application Routes
+
+### Authenticated Routes (when `localStorage.isLoggedIn === "true"`)
+
+| Route | Component | Module |
+|---|---|---|
+| `/` | Dashboard (redirect) | Dashboard |
+| `/Dashboard` | Dashboard | Dashboard |
+| `/SalesReports` | SalesReports | Reports |
+| `/CommissionReports` | CommissionReports | Reports |
+| `/StockReports` | StockReports | Reports |
+| `/LowBalanceReport` | LowBalanceReport | Reports |
+| `/Changempin` | Changempin | Reports |
+| `/TransactionStatus` | Transactionstatus | SelfCare |
+| `/Dealerwalletstock` | Dealerwalletstock | SelfCare |
+| `/DealerMpinReset` | DealerMpinReset | SelfCare |
+| `/FranchiseCommission` | FranchiseCommission | SelfCare |
+| `/Recharge` | Recharge | Recharge |
+| `/SimRequestInfo` | SimRequestInfo | Sim |
+| `/SimInventory` | SimInventory | Sim |
+| `/VanitySale` | VanitySale | Sim |
+| `/Choosenum` | Choosenum | Sim |
+| `/StockCheck` | StatusCheck | Wallet |
+| `/StockPurchase` | StockPurchase | Wallet |
+| `/PaymentReceipt` | PaymentReceipt | Wallet |
+| `/RegisterAutoRefill` | RegisterAutoRefill | Sim |
+| `/CAF` | CAF | CommissionApprovals |
+| `/Cbp` | Cbp | CommissionApprovals |
+| `/DifferApprovals` | DifferApprovals | CommissionApprovals |
+| `/Frcstv` | Frcstv | CommissionApprovals |
+| `/MnpApprovals` | MnpApprovals | CommissionApprovals |
+| `/Simupgrade` | Simupgrade | CommissionApprovals |
+
+### Unauthenticated Routes
+
+| Route | Component | Purpose |
+|---|---|---|
+| `/` | Ctopuplogin | Login page |
+| `/Forgotpassword` | Forgotpassword | Password reset |
+
+---
+
+## 7. Backend API Endpoints
+
+### 7.1 Franchise GUI API (`router_url` — `/ctopupfmis-reports-api`)
+
+| Method | Endpoint | Component | Description |
+|---|---|---|---|
+| POST | `/ctopup-franchise-gui/franchiseLogin` | CtopupLogin | Dealer login |
+| POST | `/ctopup-franchise-gui/franchiseLogout` | Header/Sidebar | Dealer logout |
+| POST | `/ctopup-franchise-gui/changeMpin` | Forgotpassword, Changempin | Reset/change MPIN |
+| POST | `/ctopup-franchise-gui/recharge` | Recharge | Mobile recharge |
+| POST | `/ctopup-franchise-gui/salesReports` | SalesReports | Sales report data |
+| POST | `/ctopup-franchise-gui/stockReports` | StockReports | Stock report data |
+| POST | `/ctopup-franchise-gui/commissionReports` | CommissionReports | Commission report data |
+| POST | `/ctopup-franchise-gui/lowBalanceReport` | LowBalanceReport | Low balance alerts |
+| POST | `/ctopup-franchise-gui/chainTransactionStatus` | Transactionstatus | Transaction tracking |
+| POST | `/ctopup-franchise-gui/resetChainMpin` | DealerMpinReset | Reset dealer MPIN |
+| GET | `/ctopup-franchise-gui/simrequest` | SimRequestTable | Fetch SIM requests |
+| POST | `/ctopup-franchise-gui/allocate-simrequest` | SimRequestTable | Allocate SIMs |
+| GET | `/ctopup-franchise-gui/simInventoryReport` | SimInventory | SIM inventory data |
+| GET | `/ctopup-franchise-gui/getResetChain` | RegisterAutoRefill | Auto-refill chain info |
+| POST | `/ctopup-franchise-gui/insertResetChain` | RegisterAutoRefill | Register auto-refill |
+| POST | `/ctopup-franchise-gui/stock-purchase` | StockPurchase | Stock purchase |
+| GET | `/ctopup-franchise-gui/stock-payment-info` | StockCheck | Payment info lookup |
+| GET | `/ctopup-franchise-gui/stock-payment-status` | PaymentReceipt | Payment status |
+
+### 7.2 Masterdata DB API (`db_url` — `/ctopup-db-api`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/masterdata-db-api/sendOtp` | Send OTP to MSISDN |
+| POST | `/masterdata-db-api/validateOtp` | Validate OTP |
+
+### 7.3 Wallet API (`wallet_url` — `/ctopup-wallet-api`)
+
+| Method | Endpoint | Component | Description |
+|---|---|---|---|
+| GET | `/wallet-api/balance?msisdn=...` | Dashboard, SubHeader | Fetch wallet balances |
+| GET | `/wallet-api/walletCheckApp` | Dealerwalletstock | Wallet check between dealers |
+| GET | `/wallet-api/walletCheckchain` | All (Chain Balances) | Chain balance overview |
+
+### 7.4 Choose Your Number API (`sim_url` — `/ctopup-api-cymn`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/premium-numbers/search` | Search premium numbers |
+| POST | `/api/non-premium-numbers/search` | Search non-premium numbers |
+| POST | `/api/premium-numbers/select` | Select premium number |
+| POST | `/api/non-premium-numbers/select` | Select non-premium number |
+
+### 7.5 Deferred Commission API (`Deferredurl`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/franchise/pending-months` | List pending months |
+| GET | `/api/v1/master/circles` | List circles |
+| GET | `/franchise/approvals` | Fetch pending approvals |
+| POST | `/franchise/api/v1/invoices/generate` | Generate invoice |
+
+### 7.6 MNP Commission API (`Mnpurl`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/approval/franchise/months` | List pending months |
+| GET | `/api/circles` | List circles |
+| GET | `/approval/franchise/pending` | Fetch pending approvals |
+| POST | `/approval/franchise/approve` | Approve MNP commission |
+
+### 7.7 FRC/STV Commission API (`Frcurl`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/franchise/pending-months` | List pending months |
+| GET | `/api/v1/master/circles` | List circles |
+| GET | `/franchise/approvals` | Fetch pending approvals |
+| POST | `/franchise/api/v1/invoices/generate` | Generate invoice |
+
+### 7.8 SIM Upgrade Commission API (`SimUpgradeurl`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/franchise/pending-months` | List pending months |
+| GET | `/api/v1/data/gst-circles` | List circles |
+| GET | `/api/v1/franchise/approvals` | Fetch pending approvals |
+| POST | `/api/v1/franchise/invoices/generate` | Generate invoice |
+
+### 7.9 CBP Commission API (`Cbpurl`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/franchise/pending-months` | List pending months |
+| GET | `/franchise/circles` | List circles |
+| GET | `/franchise/approvals` | Fetch pending approvals |
+| POST | `/franchise/api/v1/invoices/generate` | Generate invoice |
+
+### 7.10 Postpaid CAF Commission API (`Cafurl`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/postpaid-caf/api/franchise/months` | List pending months |
+| GET | `/api/circles` | List circles |
+| GET | `/postpaid-caf/api/franchise/pending` | Fetch pending approvals |
+| POST | `/postpaid-caf/api/franchise/approve` | Approve CAF commission |
+
+---
+
+## 8. Module-wise Breakdown
+
+### 8.1 Login Module (`Loginpage/`)
+- **CtopupLogin.jsx** — Primary login with MSISDN + MPIN + OTP verification. Supports "Remember Me" via localStorage.
+- **Forgotpassword.jsx** — MPIN reset via OTP flow. Calls `changeMpin` API.
+- **ChangePass.jsx** — Legacy/commented-out component. Not in active use.
+- **Choosenum** — Number selection (premium & non-premium). Uses `sim_url` base.
+
+### 8.2 Dashboard Module (`Dashboard/`)
+- Displays dealer name, MSISDN, category
+- Fetches wallet balances (CTOPUP + CBP) from wallet API
+- Header/SubHeader show real-time balance with route-aware headings
+
+### 8.3 Reports Module (`Reports/`)
+- **SalesReports** — Date-range filtered sales report
+- **CommissionReports** — Commission earnings report
+- **StockReports** — Stock transaction history
+- **LowBalanceReport** — Dealers with low wallet balance alerts
+- **Changempin** — MPIN change with OTP verification
+
+### 8.4 SelfCare Module (`SelfCare/`)
+- **Transactionstatus** — Track recharge/transaction status
+- **Dealerwalletstock** — Check dealer wallet stock with OTP verification
+- **DealerMpinReset** — Reset sub-dealer MPIN with OTP
+- **FranchiseCommission** — Static UI only (no API integration)
+- **All** — Chain balance overview for all linked dealers
+
+### 8.5 Wallet Module (`Wallet/`)
+- **StockPurchase** — Purchase wallet stock, generates payment reference
+- **StockCheck** — Look up stock payment info by transaction ID
+- **PaymentReceipt** — Reads `refId` from URL params, shows payment receipt status
+
+### 8.6 SIM Module (`Sim/`)
+- **SimRequestInfo** — View pending SIM requests and allocate SIMs to requests
+- **SimInventory** — View SIM inventory report
+- **RegisterAutoRefill** — Register/auto-refill for dealer chain
+- **VanitySale** — Vanity number sale (static UI, no API)
+
+### 8.7 Commission Approvals Module (`CommissionApprovals/`)
+All 6 approval modules follow an identical pattern:
+1. Fetch pending months dropdown
+2. Fetch circles dropdown
+3. Filter approvals by month + circle
+4. Select individual items → Generate invoice / Approve
+
+| Component | Commission Type | Approve Action |
+|---|---|---|
+| CAF | Postpaid CAF | `/approve` |
+| Cbp | CBP | `/invoices/generate` |
+| DifferApprovals | Deferred | `/invoices/generate` |
+| Frcstv | FRC/STV | `/invoices/generate` |
+| MnpApprovals | MNP | `/approve` |
+| Simupgrade | SIM Upgrade | `/invoices/generate` |
+
+### 8.8 Charts Module (`ApexCharts/`, `BarChart/`)
+- Multiple chart components for dashboard visualizations
+- **Note:** Many import a non-existent `Baseurl` — these are legacy/dead code
+
+---
+
+## 9. Deployment
+
+### Docker Setup (Multi-stage Build)
+
+**Stage 1 — Build:**
+```dockerfile
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+```
+
+**Stage 2 — Serve:**
+```dockerfile
+FROM nginx:alpine
+COPY --from=build /app/build /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+### Nginx Configuration
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+    location / {
+        try_files $uri $uri/ /index.html;  # SPA fallback
+    }
+}
+```
+
+### Build Commands
+```bash
+npm install          # Install dependencies
+npm run build        # Production build → build/ folder
+npm start            # Development server (port 3000)
+```
+
+### Environment Configuration
+- Change API URLs by editing `public/config.json` **before** running `npm run build`
+- No `.env` files used — all configuration is in `config.json`
+
+---
+
+## 10. Known Issues & Technical Debt
+
+### Critical
+1. **Dead `Baseurl` imports** — Multiple components (`PieChart.js`, `ApexCurrentchart.jsx`, `ApexPreviousMonth.jsx`, `ApexSideBarChart.js`, `ApexMonthlyTransctions.jsx`, `ApexBarChart.js`) import from a non-existent `Baseurl.js`. `MobileSubHeader.jsx` has a **live fetch** using this import — will fail at runtime.
+2. **FOS component is empty** — `FOS.jsx` is a stub with no implementation. The `FOSurl` config points to `scmcommissions.pyrogroup.com` (different domain from other services).
+
+### Moderate
+3. **Duplicate route** — `/Choosenum` is registered twice in `App.js`.
+4. **Stub components** — `FranchiseCommission.jsx`, `VanitySale.jsx` are static UIs with no API integration.
+5. **Commented-out code** — `ChangePass.jsx`, `ForgotPassword.jsx` contain fully commented-out legacy flows.
+6. **Chatbox hardcoded** — `ChatPopup.jsx` uses hardcoded IP `http://172.30.10.200:4455/` (internal network). Currently commented out in App.js.
+7. **Chart.js and ApexCharts coexist** — Two charting libraries are used; Chart.js appears to be legacy.
+
+### Minor
+8. **No `.gitignore` cleanup** — `node_modules/.cache` and `build/` artifacts appear to be tracked in git.
+9. **No environment-based config switching** — No dev/staging/prod config variants.
+10. **No error boundaries** — No React error boundary components for graceful error handling.
+11. **No unit/integration tests** — Test setup exists (`@testing-library`) but no test files are present.
+
+---
+
+## 11. Git History
+
+| Commit | Message | Notes |
+|---|---|---|
+| `d004cf4d` | Initial commit | — |
+| `a11cada5` | FMIS GUI Frontend | Initial frontend structure |
+| `87c33a14` | FMIS GUI Frontend code | Core modules added |
+| `85825a2b` | version4 | Major feature additions |
+| `8a5c52ca` | updatedfmis | Updates and fixes |
+| `8f4d5bbf` | COmmissionupdates | Commission approval modules (latest) |
+
+**Branch:** `main` — 1 commit ahead of `origin/main` with uncommitted working-tree changes.
+
+---
+
+## Appendix A: Key localStorage Keys
+
+| Key | Type | Set By | Cleared on Logout |
+|---|---|---|---|
+| `isLoggedIn` | `"true"` | OtpPopup | Yes |
+| `userInfo` | JSON | CtopupLogin | Yes |
+| `ctopupmsisdn` | String | CtopupLogin | Yes |
+| `ctopupbalance` | JSON | SubHeader | No (re-fetched) |
+| `cbpbalance` | JSON | SubHeader | No (re-fetched) |
+| `category` | String | CtopupLogin | Yes |
+| `firstname` | String | CtopupLogin | Yes |
+| `circleId` | String | CtopupLogin | Yes |
+| `login_response` | Raw | CtopupLogin | Yes |
+| `savedMsisdn` | String | CtopupLogin (Remember Me) | No |
+| `savedMpin` | String | CtopupLogin (Remember Me) | No |
+| `refId` | String | StockPurchase | No |
+
+## Appendix B: OTP Topics Reference
+
+| Topic | Operation Code | Screen |
+|---|---|---|
+| `Fmis_gui_Login` | `10069` | Login |
+| `forgot_Password` | `10069` | Forgot Password |
+| `Recharge` | `10069` | Recharge |
+| `Change_Mpin` | `10069` | Change MPIN |
+| `Dealer_Wallet_Stock` | `10069` | Dealer Wallet Stock |
+| `Dealer_Mpin_Reset` | `10069` | Dealer MPIN Reset |
+
+> **Note:** Operation code is always `10069`. Only the topic string varies per screen.
+
+---
+
+## End Credits
+
+*Created by **Pavan Kalyan Reddy** — September 2026*

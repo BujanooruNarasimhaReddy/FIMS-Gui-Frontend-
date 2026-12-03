@@ -1,0 +1,1179 @@
+/* ==========================================================================
+   FMIS Modern Login Page - Responsive Design & Dual Theme (Light & Dark)
+   BSNL Franchise MIS Portal
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ================= THEME VARIABLES ================= */
+/* Light Mode (Default: Clean White Background) */
+.fmis-login-root[data-theme='light'] {
+  --fmis-bg: #ffffff;
+  --fmis-bg-radial: #ffffff;
+  --fmis-nav-bg: #ffffff;
+  --fmis-nav-border: #e2e8f0;
+  --fmis-text-title: #02066f;
+  --fmis-text-heading: #0f172a;
+  --fmis-text-body: #475569;
+  --fmis-text-muted: #64748b;
+  --fmis-card-bg: #ffffff;
+  --fmis-card-border: #e2e8f0;
+  --fmis-card-shadow: 0 16px 40px -10px rgba(2, 6, 111, 0.12), 0 2px 10px rgba(0, 0, 0, 0.04);
+  --fmis-input-bg: #f8fafc;
+  --fmis-input-border: #cbd5e1;
+  --fmis-input-text: #0f172a;
+  --fmis-input-placeholder: #94a3b8;
+  --fmis-footer-bg: #ffffff;
+  --fmis-footer-border: #e2e8f0;
+  --fmis-footer-navy: #02066f;
+  --fmis-footer-orange: #fc692a;
+  --fmis-footer-divider: #cbd5e1;
+  --fmis-toggle-bg: #f8fafc;
+  --fmis-toggle-border: #cbd5e1;
+  --fmis-toggle-text: #1e293b;
+  --fmis-modal-overlay: rgba(15, 23, 42, 0.6);
+  --fmis-modal-card: #ffffff;
+  --fmis-modal-card-border: #e2e8f0;
+  --fmis-badge-bg: #f8fafc;
+  --fmis-badge-border: #e2e8f0;
+  --fmis-badge-text: #02066f;
+}
+
+/* Dark Mode */
+.fmis-login-root[data-theme='dark'] {
+  --fmis-bg: #030d1d;
+  --fmis-bg-radial: radial-gradient(circle at 12% 18%, rgba(252, 105, 42, 0.15) 0%, transparent 35%),
+                    radial-gradient(circle at 88% 82%, rgba(2, 6, 111, 0.45) 0%, transparent 45%),
+                    linear-gradient(135deg, #030d1d 0%, #071a3c 50%, #020814 100%);
+  --fmis-nav-bg: rgba(3, 13, 29, 0.7);
+  --fmis-nav-border: rgba(255, 255, 255, 0.08);
+  --fmis-text-title: #ffffff;
+  --fmis-text-heading: #ffffff;
+  --fmis-text-body: #94a3b8;
+  --fmis-text-muted: #94a3b8;
+  --fmis-card-bg: rgba(8, 22, 48, 0.94);
+  --fmis-card-border: rgba(255, 255, 255, 0.12);
+  --fmis-card-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --fmis-input-bg: rgba(255, 255, 255, 0.05);
+  --fmis-input-border: rgba(255, 255, 255, 0.18);
+  --fmis-input-text: #ffffff;
+  --fmis-input-placeholder: #64748b;
+  --fmis-footer-bg: rgba(3, 13, 29, 0.85);
+  --fmis-footer-border: rgba(255, 255, 255, 0.06);
+  --fmis-footer-navy: #60a5fa;
+  --fmis-footer-orange: #ff854d;
+  --fmis-footer-divider: rgba(255, 255, 255, 0.2);
+  --fmis-toggle-bg: rgba(255, 255, 255, 0.08);
+  --fmis-toggle-border: rgba(255, 255, 255, 0.16);
+  --fmis-toggle-text: #e2e8f0;
+  --fmis-modal-overlay: rgba(2, 8, 20, 0.78);
+  --fmis-modal-card: #0c1e3f;
+  --fmis-modal-card-border: rgba(255, 255, 255, 0.15);
+  --fmis-badge-bg: rgba(255, 255, 255, 0.06);
+  --fmis-badge-border: rgba(255, 255, 255, 0.14);
+  --fmis-badge-text: #e2e8f0;
+}
+
+:root {
+  --fmis-orange: #fc692a;
+  --fmis-orange-dark: #e55314;
+  --fmis-orange-light: #ff8347;
+  --fmis-orange-glow: rgba(252, 105, 42, 0.32);
+  --fmis-blue-brand: #02066f;
+  --fmis-card-height: 480px;
+}
+
+/* ================= STRICT NO-SCROLL ROOT ================= */
+.fmis-login-root {
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  height: 100vh;
+  max-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--fmis-bg-radial);
+  color: var(--fmis-text-heading);
+  transition: background 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+/* ---------------- Top Navbar ---------------- */
+.fmis-login-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 2.5rem;
+  backdrop-filter: blur(14px);
+  background: var(--fmis-nav-bg);
+  border-bottom: 1px solid var(--fmis-nav-border);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+/* BSNL | PYRO 3.0 Logos (Border Removed & Height Increased) */
+.fmis-brand-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: transparent;
+  padding: 0.2rem 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.fmis-bsnl-banner-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.06));
+}
+
+.fmis-banner-divider {
+  width: 1.5px;
+  height: 34px;
+  background: #cbd5e1;
+}
+
+.fmis-pyro-banner-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.06));
+}
+
+/* Center Nav Title: Franchise Management (FIMS) */
+.fmis-nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fmis-nav-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fmis-nav-title-emblem {
+  height: 32px;
+  width: 32px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(252, 105, 42, 0.25));
+  margin-right: 0.15rem;
+}
+
+.fmis-nav-title-navy {
+  color: var(--fmis-footer-navy);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+.fmis-nav-title-orange {
+  color: var(--fmis-footer-orange);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+/* Right Nav Controls: Theme Toggle */
+.fmis-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Theme Switcher Button */
+.fmis-theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--fmis-toggle-bg);
+  border: 1px solid var(--fmis-toggle-border);
+  color: var(--fmis-toggle-text);
+  padding: 0.4rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.fmis-theme-toggle-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--fmis-orange);
+  color: var(--fmis-orange);
+}
+
+.fmis-theme-icon-sun {
+  color: #f59e0b;
+}
+
+.fmis-theme-icon-moon {
+  color: #6366f1;
+}
+
+/* ---------------- Main Area: Matching Height Layout (Moderate Balanced Gap) ---------------- */
+.fmis-login-main {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.fmis-login-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8.5rem;
+  width: 100%;
+}
+
+/* Left Showcase: Exact Height Match to Auth Card */
+.fmis-hero-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--fmis-card-height);
+  flex-shrink: 0;
+}
+
+.fmis-hero-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--fmis-card-height);
+}
+
+.fmis-hero-img {
+  height: var(--fmis-card-height);
+  max-height: var(--fmis-card-height);
+  width: auto;
+  object-fit: contain;
+  display: block;
+  box-sizing: border-box;
+  filter: drop-shadow(0 14px 28px rgba(2, 6, 111, 0.16));
+  transition: filter 0.3s ease;
+}
+
+.fmis-hero-img:hover {
+  filter: drop-shadow(0 18px 32px rgba(2, 6, 111, 0.22));
+}
+
+/* Right Auth Card: Exact Height Match to Mobile Image */
+.fmis-auth-card-container {
+  display: flex;
+  justify-content: center;
+  height: var(--fmis-card-height);
+  flex-shrink: 0;
+}
+
+.fmis-auth-card {
+  background: var(--fmis-card-bg);
+  border: 1px solid var(--fmis-card-border);
+  border-radius: 20px;
+  box-shadow: var(--fmis-card-shadow);
+  padding: 1.65rem 2.15rem;
+  color: var(--fmis-text-heading);
+  position: relative;
+  overflow: hidden;
+  width: 420px;
+  height: var(--fmis-card-height);
+  max-height: var(--fmis-card-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(16px);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.fmis-card-top-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.5px;
+  background: linear-gradient(90deg, #fc692a 0%, #ff8347 50%, #02066f 100%);
+}
+
+.fmis-card-header {
+  margin-bottom: 0.65rem;
+  text-align: left;
+}
+
+.fmis-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--fmis-text-title);
+  line-height: 1.25;
+  margin-bottom: 0.15rem;
+  letter-spacing: -0.01em;
+}
+
+.fmis-card-welcome {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--fmis-text-title);
+  margin-bottom: 0.15rem;
+}
+
+.fmis-card-title-navy {
+  color: var(--fmis-footer-navy);
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+.fmis-card-title-orange {
+  color: var(--fmis-footer-orange);
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+.fmis-card-title-highlight {
+  color: var(--fmis-orange);
+}
+
+.fmis-card-subtitle {
+  font-size: 0.8rem;
+  color: var(--fmis-text-muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Error Banner */
+.fmis-alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 0.775rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* Form Styles */
+.fmis-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.fmis-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+}
+
+.fmis-field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fmis-text-heading);
+  margin: 0;
+}
+
+.fmis-required {
+  color: var(--fmis-orange);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.fmis-char-counter {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--fmis-text-muted);
+}
+
+.fmis-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.fmis-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--fmis-text-muted);
+  font-size: 0.9rem;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.fmis-input-control {
+  width: 100%;
+  height: 42px;
+  padding: 0 1rem 0 2.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fmis-input-text);
+  background: var(--fmis-input-bg);
+  border: 1.5px solid var(--fmis-input-border);
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.fmis-input-control::placeholder {
+  color: var(--fmis-input-placeholder);
+  font-weight: 400;
+  font-size: 0.825rem;
+}
+
+.fmis-input-control:focus {
+  background: var(--fmis-card-bg);
+  border-color: var(--fmis-orange);
+  box-shadow: 0 0 0 3.5px var(--fmis-orange-glow);
+}
+
+.fmis-input-control:focus + .fmis-input-icon,
+.fmis-input-wrapper:focus-within .fmis-input-icon {
+  color: var(--fmis-orange);
+}
+
+.fmis-input-control.fmis-input-error {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+/* Eye Toggle */
+.fmis-eye-btn {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--fmis-text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.fmis-eye-btn:hover {
+  color: var(--fmis-orange);
+}
+
+/* Error Text */
+.fmis-error-text {
+  font-size: 0.725rem;
+  font-weight: 500;
+  color: #dc2626;
+  margin: 0.1rem 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Options Row */
+.fmis-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.1rem;
+}
+
+.fmis-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--fmis-text-body);
+  cursor: pointer;
+  margin: 0;
+}
+
+.fmis-custom-checkbox {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--fmis-orange);
+  cursor: pointer;
+}
+
+.fmis-forgot-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fmis-orange);
+  text-decoration: none;
+}
+
+.fmis-forgot-link:hover {
+  color: var(--fmis-orange-dark);
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.fmis-submit-btn {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fc692a 0%, #eb5211 100%);
+  color: #ffffff;
+  font-size: 0.925rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 8px 18px var(--fmis-orange-glow);
+  transition: all 0.2s ease;
+  margin-top: 0.2rem;
+}
+
+.fmis-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff7437 0%, #f35816 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 22px rgba(252, 105, 42, 0.4);
+}
+
+.fmis-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Card Bottom Note */
+.fmis-card-footer-note {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--fmis-nav-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--fmis-text-muted);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---------------- Bottom Footer with Half Navy / Half Orange ---------------- */
+.fmis-login-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 2rem;
+  background: var(--fmis-footer-bg);
+  border: none;
+  border-top: none;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.fmis-footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  text-align: center;
+  font-weight: 600;
+}
+
+.fmis-footer-navy {
+  color: var(--fmis-footer-navy);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease;
+}
+
+.fmis-footer-divider {
+  color: var(--fmis-footer-divider);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.fmis-footer-orange {
+  color: var(--fmis-footer-orange);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease;
+}
+
+/* ---------------- Two-Factor OTP Modal ---------------- */
+.fmis-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--fmis-modal-overlay);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 1.5rem;
+}
+
+.fmis-otp-card {
+  background: var(--fmis-modal-card);
+  border: 1px solid var(--fmis-modal-card-border);
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  width: 100%;
+  max-width: 410px;
+  padding: 2rem 1.85rem;
+  text-align: center;
+  color: var(--fmis-text-heading);
+}
+
+.fmis-otp-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: rgba(252, 105, 42, 0.12);
+  color: var(--fmis-orange);
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+}
+
+.fmis-otp-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--fmis-text-title);
+  margin-bottom: 0.25rem;
+}
+
+.fmis-otp-subtitle {
+  font-size: 0.85rem;
+  color: var(--fmis-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.fmis-otp-masked-number {
+  font-weight: 700;
+  color: var(--fmis-orange);
+}
+
+.fmis-otp-input-control {
+  width: 100%;
+  height: 50px;
+  border: 2px solid var(--fmis-input-border);
+  border-radius: 12px;
+  background: var(--fmis-input-bg);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-align: center;
+  color: var(--fmis-input-text);
+  outline: none;
+  margin-bottom: 0.65rem;
+}
+
+.fmis-otp-input-control:focus {
+  border-color: var(--fmis-orange);
+  background: var(--fmis-card-bg);
+  box-shadow: 0 0 0 3.5px var(--fmis-orange-glow);
+}
+
+.fmis-otp-error-banner {
+  padding: 0.45rem 0.65rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #dc2626;
+  font-size: 0.775rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.fmis-otp-meta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.fmis-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--fmis-badge-bg);
+  color: var(--fmis-text-body);
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.775rem;
+}
+
+.fmis-resend-btn {
+  background: none;
+  border: none;
+  color: var(--fmis-orange);
+  font-size: 0.825rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fmis-resend-btn:hover {
+  text-decoration: underline;
+}
+
+.fmis-otp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.fmis-btn-secondary {
+  height: 44px;
+  background: var(--fmis-badge-bg);
+  border: 1px solid var(--fmis-card-border);
+  border-radius: 10px;
+  color: var(--fmis-text-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fmis-btn-primary {
+  height: 44px;
+  background: linear-gradient(135deg, #fc692a 0%, #eb5211 100%);
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------------- Forgot MPIN Specific Styles ---------------- */
+.fmis-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  background: rgba(252, 105, 42, 0.1);
+  color: var(--fmis-orange);
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(252, 105, 42, 0.2);
+}
+
+.fmis-back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fmis-text-muted);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin-top: 0.35rem;
+  align-self: center;
+}
+
+.fmis-back-link:hover {
+  color: var(--fmis-orange);
+  transform: translateX(-2px);
+}
+
+.fmis-form-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.fmis-modal-icon-success {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+}
+
+.fmis-modal-icon-error {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+}
+
+.fmis-modal-btn-full {
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(135deg, #fc692a 0%, #eb5211 100%);
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 1rem;
+  box-shadow: 0 4px 14px var(--fmis-orange-glow);
+  transition: all 0.2s ease;
+}
+
+.fmis-modal-btn-full:hover {
+  background: linear-gradient(135deg, #ff7437 0%, #f35816 100%);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   DEVICE COMPATIBILITY BREAKPOINTS (Desktop, Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+/* Laptop screens (1024px - 1366px) */
+@media (min-width: 1024px) and (max-width: 1366px) {
+  :root {
+    --fmis-card-height: 450px;
+  }
+
+  .fmis-login-main {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .fmis-login-grid {
+    justify-content: center;
+    gap: 6rem;
+  }
+
+  .fmis-nav-title {
+    font-size: 1.25rem;
+  }
+
+  .fmis-auth-card {
+    width: 390px;
+    padding: 1.5rem 1.85rem;
+  }
+
+  .fmis-card-title {
+    font-size: 1.3rem;
+  }
+
+  .fmis-input-control {
+    height: 40px;
+  }
+
+  .fmis-submit-btn {
+    height: 42px;
+  }
+}
+
+/* Tablet / Tab screens (768px - 1023px, e.g. iPad, Android Tabs) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --fmis-card-height: 420px;
+  }
+
+  .fmis-login-root {
+    position: relative;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .fmis-login-nav {
+    padding: 0.65rem 1.5rem;
+  }
+
+  .fmis-bsnl-banner-logo {
+    height: 42px;
+  }
+
+  .fmis-pyro-banner-logo {
+    height: 36px;
+  }
+
+  .fmis-banner-divider {
+    height: 28px;
+  }
+
+  .fmis-nav-title {
+    font-size: 1.1rem;
+  }
+
+  .fmis-login-main {
+    padding: 1rem 1.5rem;
+  }
+
+  .fmis-login-grid {
+    justify-content: center;
+    gap: 4rem;
+  }
+
+  .fmis-auth-card {
+    width: 370px;
+    padding: 1.45rem 1.65rem;
+  }
+}
+
+/* Mobile screens (< 768px, e.g. iPhone, Pixel, Samsung Galaxy) - STRICT NO-SCROLL */
+@media (max-width: 767px) {
+  .fmis-login-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden; /* STRICT NO-SCROLL ON MOBILE */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .fmis-login-nav {
+    flex-wrap: wrap;
+    padding: 0.45rem 1rem;
+    gap: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .fmis-nav-center {
+    position: static;
+    transform: none;
+    width: 100%;
+    order: 3;
+    margin-top: 0.15rem;
+    white-space: normal;
+  }
+
+  .fmis-nav-title {
+    font-size: 0.92rem;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .fmis-brand-banner {
+    padding: 0;
+    gap: 0.65rem;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .fmis-bsnl-banner-logo {
+    height: 32px;
+  }
+
+  .fmis-banner-divider {
+    height: 22px;
+  }
+
+  .fmis-pyro-banner-logo {
+    height: 26px;
+  }
+
+  .fmis-theme-toggle-btn {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.725rem;
+  }
+
+  .fmis-theme-label {
+    display: none;
+  }
+
+  .fmis-login-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 1rem;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .fmis-login-grid {
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fmis-hero-showcase {
+    display: none; /* Hide device on mobile so user directly interacts with form */
+  }
+
+  .fmis-auth-card-container {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .fmis-auth-card {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    max-height: calc(100vh - 120px);
+    padding: 1.15rem 1.25rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .fmis-card-header {
+    margin-bottom: 0.35rem;
+  }
+
+  .fmis-card-title {
+    font-size: 1.15rem;
+    line-height: 1.2;
+    margin-bottom: 0.1rem;
+  }
+
+  .fmis-card-subtitle {
+    font-size: 0.725rem;
+    line-height: 1.25;
+  }
+
+  .fmis-form {
+    gap: 0.55rem;
+  }
+
+  .fmis-field-group {
+    gap: 0.2rem;
+  }
+
+  .fmis-field-label {
+    font-size: 0.75rem;
+  }
+
+  .fmis-input-control {
+    height: 38px;
+    font-size: 0.85rem;
+    padding: 0 0.85rem 0 2.2rem;
+  }
+
+  .fmis-input-icon {
+    left: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .fmis-eye-btn {
+    right: 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .fmis-options-row {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+
+  .fmis-checkbox-label {
+    font-size: 0.75rem;
+  }
+
+  .fmis-forgot-link {
+    font-size: 0.75rem;
+  }
+
+  .fmis-submit-btn {
+    height: 40px;
+    font-size: 0.875rem;
+    margin-top: 0.15rem;
+  }
+
+  .fmis-card-footer-note {
+    margin-top: 0.4rem;
+    padding-top: 0.35rem;
+    font-size: 0.65rem;
+  }
+
+  .fmis-login-footer {
+    padding: 0.45rem 1rem;
+    flex-shrink: 0;
+    border: none;
+    border-top: none;
+  }
+
+  .fmis-footer-content {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .fmis-footer-navy,
+  .fmis-footer-orange {
+    font-size: 0.725rem;
+  }
+
+  .fmis-footer-divider {
+    display: none;
+  }
+
+  .fmis-otp-card {
+    padding: 1.45rem 1.15rem;
+  }
+
+  .fmis-otp-input-control {
+    font-size: 1.35rem;
+    height: 44px;
+  }
+}

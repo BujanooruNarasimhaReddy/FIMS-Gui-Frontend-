@@ -1,0 +1,30 @@
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px 40px 8px 10px; /* right padding for eye icon */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+/* Eye icon styling */
+.figma-eye1 {
+  position: absolute;
+  top: 42%;
+  left: 60%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* Consistent space below input to avoid layout shifts */
+.error-message {
+  color: #fc692a;
+  font-size: 0.875rem;
+  min-height: 20px; /* reserve space always */
+  margin: 4px 0 0;
+}

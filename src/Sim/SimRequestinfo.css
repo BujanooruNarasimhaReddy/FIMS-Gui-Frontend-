@@ -1,0 +1,17 @@
+.popup 
+{
+
+    top: 40% !important;
+    left: 55% !important;
+     z-index: 9999;
+}
+.popup-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    
+}
+/* .page-link {
+    z-index: -1000 !important;
+} */

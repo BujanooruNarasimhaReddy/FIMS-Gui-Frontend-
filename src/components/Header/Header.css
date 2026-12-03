@@ -1,0 +1,629 @@
+/* ==========================================================================
+   FMIS Modern Header Styling (Responsive with Dark & Light Mode Support)
+   ========================================================================== */
+
+:root {
+  --fmis-hdr-height: 72px;
+  --fmis-hdr-bg: #ffffff;
+  --fmis-hdr-border: #e2e8f0;
+  --fmis-hdr-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  --fmis-hdr-navy: #02066f;
+  --fmis-hdr-orange: #fc692a;
+  --fmis-hdr-text: #0f172a;
+  --fmis-hdr-muted: #64748b;
+  --fmis-toggle-bg: #f8fafc;
+  --fmis-toggle-border: #cbd5e1;
+  --fmis-toggle-text: #1e293b;
+}
+
+.fmis-app-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--fmis-hdr-height);
+  background: var(--fmis-hdr-bg);
+  border-bottom: 1px solid var(--fmis-hdr-border);
+  box-shadow: var(--fmis-hdr-shadow);
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.fmis-hdr-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+/* ---------------- Left Branding Section ---------------- */
+.fmis-hdr-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.fmis-hdr-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--fmis-hdr-navy);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.fmis-hdr-menu-btn:hover {
+  background: rgba(2, 6, 111, 0.06);
+  color: var(--fmis-hdr-orange);
+}
+
+.fmis-hdr-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.fmis-hdr-logo-bsnl {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: height 0.2s ease;
+}
+
+.fmis-hdr-brand-divider {
+  width: 1.5px;
+  height: 38px;
+  background: #cbd5e1;
+}
+
+.fmis-hdr-logo-pyro {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: height 0.2s ease;
+}
+
+/* ---------------- Center Header Title ---------------- */
+.fmis-hdr-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fmis-hdr-title {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.fmis-hdr-title-navy {
+  color: var(--fmis-hdr-navy);
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+.fmis-hdr-title-orange {
+  color: var(--fmis-hdr-orange);
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+/* ---------------- Right User Actions (Theme Toggle & Profile) ---------------- */
+.fmis-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+/* Dark Mode / Light Mode Switcher Button */
+.fmis-hdr-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--fmis-toggle-bg);
+  border: 1px solid var(--fmis-toggle-border);
+  color: var(--fmis-toggle-text);
+  padding: 0.36rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.fmis-hdr-theme-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.fmis-theme-icon-moon {
+  color: #6366f1;
+  font-size: 0.85rem;
+}
+
+.fmis-theme-icon-sun {
+  color: #f59e0b;
+  font-size: 0.9rem;
+}
+
+.fmis-hdr-theme-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Profile Trigger */
+.fmis-profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.45rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.fmis-profile-trigger:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.fmis-profile-avatar-wrap {
+  position: relative;
+  width: 34px;
+  height: 34px;
+}
+
+.fmis-profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--fmis-hdr-orange);
+}
+
+.fmis-profile-status-dot {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 9px;
+  height: 9px;
+  background: #10b981;
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+}
+
+.fmis-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fmis-profile-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--fmis-hdr-text);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fmis-profile-caret {
+  font-size: 0.75rem;
+  color: var(--fmis-hdr-muted);
+  transition: transform 0.2s ease;
+}
+
+.fmis-profile-caret.open {
+  transform: rotate(180deg);
+}
+
+/* ---------------- Profile Dropdown Card ---------------- */
+.fmis-profile-dropdown {
+  position: absolute;
+  top: calc(var(--fmis-hdr-height) - 4px);
+  right: 1.25rem;
+  width: 250px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem;
+  z-index: 1060;
+  animation: fmisDropdownFade 0.2s ease-out;
+}
+
+@keyframes fmisDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fmis-dropdown-header {
+  padding: 0.5rem 0.65rem 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 0.45rem;
+}
+
+.fmis-dropdown-user-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fmis-hdr-text);
+  margin-bottom: 0.15rem;
+}
+
+.fmis-dropdown-msisdn-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fmis-hdr-navy);
+  background: rgba(2, 6, 111, 0.06);
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.fmis-dropdown-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.fmis-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.fmis-dropdown-item:hover {
+  background: #f8fafc;
+  color: var(--fmis-hdr-orange);
+}
+
+.fmis-dropdown-item.logout:hover {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.fmis-dropdown-icon {
+  font-size: 0.95rem;
+  width: 18px;
+  color: inherit;
+}
+
+/* ==========================================================================
+   Dark Mode Overrides for Header
+   ========================================================================== */
+
+[data-theme='dark'] .fmis-app-header {
+  background: #071329;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .fmis-hdr-title-navy {
+  color: #60a5fa;
+}
+
+[data-theme='dark'] .fmis-hdr-title-orange {
+  color: #ff854d;
+}
+
+[data-theme='dark'] .fmis-hdr-menu-btn {
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .fmis-hdr-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ff854d;
+}
+
+[data-theme='dark'] .fmis-hdr-brand-divider {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme='dark'] .fmis-hdr-theme-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .fmis-hdr-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+[data-theme='dark'] .fmis-profile-trigger {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme='dark'] .fmis-profile-trigger:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .fmis-profile-name {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .fmis-profile-caret {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .fmis-profile-dropdown {
+  background: #0c1e3f;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .fmis-dropdown-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .fmis-dropdown-user-name {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .fmis-dropdown-msisdn-pill {
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.18);
+}
+
+[data-theme='dark'] .fmis-dropdown-item {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .fmis-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ff854d;
+}
+
+[data-theme='dark'] .fmis-dropdown-item.logout:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* Title Tier Visibility: Desktop default */
+.fmis-hdr-title-desktop {
+  display: inline;
+}
+
+.fmis-hdr-title-tablet,
+.fmis-hdr-title-mobile {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints for Header across Desktop, Laptop, Tablet, Mobile
+   ========================================================================== */
+
+/* Laptop screens (1024px - 1366px) */
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .fmis-hdr-title {
+    font-size: 1.15rem;
+  }
+  .fmis-hdr-logo-bsnl {
+    height: 46px;
+  }
+  .fmis-hdr-logo-pyro {
+    height: 40px;
+  }
+  .fmis-hdr-brand-divider {
+    height: 36px;
+  }
+  .fmis-profile-name {
+    max-width: 110px;
+  }
+}
+
+/* Tablet screens (768px - 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --fmis-hdr-height: 68px;
+  }
+
+  .fmis-app-header {
+    height: var(--fmis-hdr-height);
+    padding: 0 1rem;
+  }
+
+  .fmis-hdr-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fmis-hdr-title-desktop {
+    display: none;
+  }
+
+  .fmis-hdr-title-tablet {
+    display: inline;
+  }
+
+  .fmis-hdr-title-mobile {
+    display: none;
+  }
+
+  .fmis-hdr-title {
+    font-size: 1.05rem;
+  }
+
+  .fmis-hdr-logo-bsnl {
+    height: 42px;
+  }
+
+  .fmis-hdr-logo-pyro {
+    height: 36px;
+  }
+
+  .fmis-hdr-brand-divider {
+    height: 32px;
+  }
+
+  .fmis-profile-name {
+    max-width: 90px;
+  }
+}
+
+/* Mobile screens (< 768px) */
+@media (max-width: 767px) {
+  :root {
+    --fmis-hdr-height: 60px;
+  }
+
+  .fmis-app-header {
+    height: var(--fmis-hdr-height);
+    padding: 0 0.75rem;
+  }
+
+  .fmis-hdr-left {
+    gap: 0.5rem;
+  }
+
+  .fmis-hdr-menu-btn {
+    display: inline-flex;
+    font-size: 1.18rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .fmis-hdr-logo-bsnl {
+    height: 36px;
+  }
+
+  .fmis-hdr-brand-divider,
+  .fmis-hdr-logo-pyro {
+    display: none;
+  }
+
+  /* Center title stays centered and displays short mobile brand */
+  .fmis-hdr-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .fmis-hdr-title-desktop,
+  .fmis-hdr-title-tablet {
+    display: none;
+  }
+
+  .fmis-hdr-title-mobile {
+    display: inline;
+  }
+
+  .fmis-hdr-title {
+    font-size: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .fmis-hdr-right {
+    gap: 0.5rem;
+  }
+
+  .fmis-hdr-theme-label {
+    display: none; /* Icon-only button on mobile */
+  }
+
+  .fmis-hdr-theme-btn {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.88rem;
+    min-width: 32px;
+    height: 32px;
+    justify-content: center;
+  }
+
+  .fmis-profile-trigger {
+    padding: 0.15rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .fmis-profile-name,
+  .fmis-profile-caret {
+    display: none;
+  }
+
+  .fmis-profile-avatar-wrap {
+    width: 32px;
+    height: 32px;
+  }
+
+  .fmis-profile-dropdown {
+    right: 0.65rem;
+    top: 56px;
+    width: 220px;
+  }
+}
+
+/* Extra small mobile (< 380px) */
+@media (max-width: 380px) {
+  .fmis-app-header {
+    padding: 0 0.5rem;
+  }
+
+  .fmis-hdr-left {
+    gap: 0.35rem;
+  }
+
+  .fmis-hdr-title {
+    font-size: 0.92rem;
+  }
+
+  .fmis-hdr-logo-bsnl {
+    height: 25px;
+  }
+}

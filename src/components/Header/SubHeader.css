@@ -1,0 +1,164 @@
+/* ==========================================================================
+   FMIS Modern SubHeader Styling (Metrics & Breadcrumb Strip)
+   ========================================================================== */
+
+.fmis-sub-header-container {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.fmis-sub-header-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+
+/* Page Title / Heading */
+.fmis-subheader-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fmis-subheader-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.01em;
+}
+
+/* Financial & Status Metrics */
+.fmis-subheader-metrics {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fmis-metric-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.fmis-metric-chip:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.fmis-metric-chip.ctopup {
+  border-left: 3px solid #fc692a;
+}
+
+.fmis-metric-chip.cbp {
+  border-left: 3px solid #02066f;
+}
+
+.fmis-metric-chip.dealer {
+  border-left: 3px solid #10b981;
+}
+
+.fmis-metric-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.fmis-metric-value {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   Responsive Adaptations for SubHeader
+   ========================================================================== */
+
+/* Tablet & Mobile Screens (< 1024px) */
+@media (max-width: 1023px) {
+  .fmis-sub-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.75rem 1rem;
+    gap: 0.65rem;
+  }
+
+  .fmis-subheader-metrics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .fmis-metric-chip {
+    padding: 0.35rem 0.55rem;
+    justify-content: space-between;
+  }
+}
+
+/* Mobile Screens (< 576px) */
+@media (max-width: 575px) {
+  .fmis-subheader-title {
+    font-size: 1rem;
+  }
+
+  .fmis-subheader-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fmis-metric-chip.dealer {
+    grid-column: span 2;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode Theme Overrides for SubHeader
+   ========================================================================== */
+
+[data-theme='dark'] .fmis-sub-header-card {
+  background: #0c1e3f;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .fmis-subheader-title {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .fmis-metric-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .fmis-metric-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme='dark'] .fmis-metric-label {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .fmis-metric-value {
+  color: #ffffff;
+}
+

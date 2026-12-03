@@ -1,0 +1,33 @@
+.invoice-wrapper {
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.invoice-wrapper .table-responsive {
+  overflow-x: auto;
+}
+
+.invoice-wrapper table {
+  min-width: 850px;
+}
+
+@media (max-width: 768px) {
+  .invoice-wrapper table {
+    min-width: 700px;
+  }
+
+  .invoice-wrapper .card-header,
+  .invoice-wrapper .card-body,
+  .invoice-wrapper .card-footer {
+    padding: 12px !important;
+  }
+
+  .invoice-wrapper h4 {
+    font-size: 1.1rem;
+  }
+
+  .invoice-wrapper .btn {
+    width: 100%;
+  }
+}

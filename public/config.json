@@ -1,0 +1,14 @@
+        {
+  "router_url": "https://bsnl.fmis.co.in/ctopupfmis-reports-api",
+  "db_url": "https://bsnl.fmis.co.in/ctopup-db-api",
+  "wallet_url": "https://bsnl.fmis.co.in/ctopup-wallet-api",
+  "sim_url": "https://bsnl.fmis.co.in/ctopup-api-cymn",
+  "Mnpurl": "https://bsnl.fmis.co.in/ctopup-api-mnp-commission",
+  "Frcurl": "https://bsnl.fmis.co.in/ctopup-api-frc-stv-commission",
+  "Cbpurl": "https://bsnl.fmis.co.in/ctopup-api-cbp-commission",
+  "Deferredurl": "https://bsnl.fmis.co.in/ctopup-api-deferred-commission",
+  "SimUpgradeurl": "https://bsnl.fmis.co.in/ctopup-api-sim-upgrade-commission",
+  "Cafurl": "https://bsnl.fmis.co.in/ctopup-api-postpaid-caf-commission",
+  "FOSurl":"https://scmcommissions.pyrogroup.com/ctopup-api-fos-commission"
+}
+        

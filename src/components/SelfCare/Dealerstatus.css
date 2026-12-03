@@ -1,0 +1,199 @@
+.popup {
+  position: fixed;
+  top: 33%;
+  left: 51%;
+  transform: translate(-50%, -50%);
+  border : 3px solid rgb(252, 105, 42) !important; /* Semi-transparent background */
+  width: 400px; /* Adjust the width as needed */
+  padding: 2px;
+  border-radius: 5px;
+  text-align: center;
+ 
+}
+
+
+/* @media screen and (max-width: 1024px) {
+    .form-control {
+        width: 90% !important;
+    }
+} */
+.main {
+  margin-left: -100px;
+}
+.responsive-button1{
+  margin-top: -100px;
+}
+
+.popup-content {
+  background: #fff; /* White background for the content */
+  padding:10px;
+  border-radius: 5px;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+
+}
+.popup-content button {
+  padding:2px;
+  width:100px;
+   
+}
+/* Add any additional styles as needed */
+.ms-4 {
+    margin-left: 2.8rem !important;
+}
+
+.popup-content1 {
+  background: #fff; /* White background for the content */
+  padding:10px;
+  border-radius: 5px;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+
+}
+.popup1 {
+  position: fixed;
+  top: 52%;
+  left: 49%;
+  transform: translate(-50%, -50%);
+  background: rgb(252, 105, 42) !important;
+  width: 361px;
+  padding: 2px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.popup2 {
+position: fixed;
+top: 54%;
+left: 50%;
+transform: translate(-50%, -50%);
+/* background: rgba(0, 0, 0, 0.5); */
+width: 300px;
+padding: 2px;
+border-radius: 5px;
+text-align: center;
+}
+
+.error-message {
+  color: #fc692a;
+
+}
+.form-input.error {
+  border-color: #fc692a;
+  box-sizing: border-box;
+  /* Add any additional styles to prevent expansion here */
+}
+
+.error-message {
+  color: #fc692a;
+  margin-top: 0px;
+  max-width: 300px;
+}
+* h6 {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.bordered-row {
+  background-color: #fc692a;
+}
+/* // laptop devices // */
+/* @media (min-width: 1440px) and (max-width: 1600px) {
+.date-input-width .form-control {
+  width:250px;
+}
+.date-input-width1 .form-input  {
+  width:300px;
+}
+} */
+@media (min-width: 1440px) and (max-width: 1600px) {
+    .date-input-width .form-control {
+        width: 250px;
+        /* width: 255px; */
+        width: 300px ! IMPORTANT;
+    }
+
+    .date-input-width1 .form-input  {
+  width:250px;
+}
+}
+
+.date-input-width {
+  width: 237px;
+}
+/* // Desktop DEVICES // */
+@media screen and (min-width: 1024px)  {
+.date-input-width .form-control {
+  width:230px;
+}
+
+}
+
+
+@media screen and (min-width: 1440px)  {
+.date-input-width .form-control {
+  width:250px;
+}
+
+}
+
+@media screen and (min-width: 2560px) {
+.date-input-width .form-control {
+  width:250px;
+}
+}
+
+@media screen and (max-width: 2560px) {
+.form-select {
+ max-width: 250px;
+}
+
+
+}
+
+.ms-4 {
+    margin-left: 3.5rem !important;
+}
+.ms-lg-4 {
+    margin-left: 3.5rem !important;
+}
+
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  /* semi-transparent black */
+  z-index: 9999;
+  /* ensure it appears on top */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loading-popup {
+  background-color: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  margin-left: 100px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.loading-popup span {
+  font-weight: 500;
+  color: #333;
+}
+
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+  color: #fe7235;
+  /* your theme color */
+}

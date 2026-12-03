@@ -1,0 +1,378 @@
+/* ==========================================================================
+   FMIS Modern Enterprise Sidebar (Latest View Type - Pinned & Scrollable)
+   ========================================================================== */
+
+.fmis-sidebar-container {
+  width: 250px;
+  height: 100%;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding: 0.85rem 0.65rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.fmis-sidebar-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.fmis-sidebar-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.fmis-sidebar-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Category Label */
+.fmis-sidebar-category {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  padding: 0.75rem 0.65rem 0.35rem;
+  margin: 0;
+  user-select: none;
+}
+
+/* Nav Section List */
+.fmis-sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.fmis-sidebar-item {
+  list-style: none;
+}
+
+/* Modern Nav Link & Trigger */
+.fmis-sidebar-link,
+.fmis-sidebar-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 0.87rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.fmis-sidebar-link-content,
+.fmis-sidebar-trigger-content {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+/* Colorful Modern Icon Badge */
+.fmis-sidebar-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  transition: all 0.22s ease;
+}
+
+/* Theme Icon Variants */
+.fmis-sidebar-icon-badge.indigo {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+}
+
+.fmis-sidebar-icon-badge.teal {
+  background: rgba(20, 184, 166, 0.1);
+  color: #0d9488;
+}
+
+.fmis-sidebar-icon-badge.violet {
+  background: rgba(139, 92, 246, 0.1);
+  color: #7c3aed;
+}
+
+.fmis-sidebar-icon-badge.amber {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.fmis-sidebar-icon-badge.orange {
+  background: rgba(252, 105, 42, 0.1);
+  color: #ea580c;
+}
+
+.fmis-sidebar-icon-badge.emerald {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.fmis-sidebar-icon-badge.rose {
+  background: rgba(244, 63, 94, 0.1);
+  color: #e11d48;
+}
+
+.fmis-sidebar-icon-badge.purple {
+  background: rgba(168, 85, 247, 0.1);
+  color: #9333ea;
+}
+
+.fmis-sidebar-icon-badge.sky {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0284c7;
+}
+
+.fmis-sidebar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.fmis-sidebar-arrow {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.fmis-sidebar-arrow.open {
+  transform: rotate(180deg);
+  color: #fc692a;
+}
+
+/* Hover States - Zero Layout Shift (Prevents Hover Shaking / Jitter) */
+.fmis-sidebar-link:hover,
+.fmis-sidebar-trigger:hover {
+  background: #f1f5f9;
+  color: #fc692a;
+}
+
+.fmis-sidebar-link:hover .fmis-sidebar-icon-badge,
+.fmis-sidebar-trigger:hover .fmis-sidebar-icon-badge {
+  background: rgba(252, 105, 42, 0.15);
+  color: #fc692a;
+}
+
+/* Active State: Vibrant Gradient Pill with Glow */
+.fmis-sidebar-link.active {
+  background: linear-gradient(135deg, #fc692a 0%, #ff8347 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(252, 105, 42, 0.25);
+}
+
+.fmis-sidebar-link.active .fmis-sidebar-icon-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Accordion Submenu: Modern Tree Indent */
+.fmis-sidebar-submenu {
+  list-style: none;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  margin: 0.15rem 0 0.25rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-left: 1.5px dashed #cbd5e1;
+  animation: fmisSubmenuSlide 0.2s ease-out;
+}
+
+@keyframes fmisSubmenuSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fmis-sidebar-sublink {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fmis-sidebar-sublink::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #94a3b8;
+  margin-right: 0.55rem;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.fmis-sidebar-sublink:hover {
+  background: #f1f5f9;
+  color: #fc692a;
+  font-weight: 600;
+}
+
+.fmis-sidebar-sublink:hover::before {
+  background: #fc692a;
+}
+
+.fmis-sidebar-sublink.active {
+  color: #fc692a;
+  font-weight: 700;
+  background: rgba(252, 105, 42, 0.1);
+}
+
+.fmis-sidebar-sublink.active::before {
+  background: #fc692a;
+}
+
+/* Bottom Logout Row */
+.fmis-sidebar-footer {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  flex-shrink: 0;
+}
+
+.fmis-sidebar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.fmis-sidebar-logout-btn:hover {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.fmis-sidebar-logout-btn:hover .fmis-sidebar-icon-badge {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   Dark Mode Theme Overrides for Modern Desktop Sidebar
+   ========================================================================== */
+
+[data-theme='dark'] .fmis-sidebar-container {
+  background: #071329;
+  border-right-color: rgba(255, 255, 255, 0.1);
+  scrollbar-color: #334155 transparent;
+}
+
+[data-theme='dark'] .fmis-sidebar-container::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+[data-theme='dark'] .fmis-sidebar-category {
+  color: #64748b;
+}
+
+[data-theme='dark'] .fmis-sidebar-link,
+[data-theme='dark'] .fmis-sidebar-trigger {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .fmis-sidebar-arrow {
+  color: #64748b;
+}
+
+[data-theme='dark'] .fmis-sidebar-link:hover,
+[data-theme='dark'] .fmis-sidebar-trigger:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ff854d;
+}
+
+[data-theme='dark'] .fmis-sidebar-link.active {
+  background: linear-gradient(135deg, #fc692a 0%, #ff8347 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(252, 105, 42, 0.35);
+}
+
+[data-theme='dark'] .fmis-sidebar-submenu {
+  border-left-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .fmis-sidebar-sublink {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .fmis-sidebar-sublink::before {
+  background: #64748b;
+}
+
+[data-theme='dark'] .fmis-sidebar-sublink:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ff854d;
+}
+
+[data-theme='dark'] .fmis-sidebar-sublink:hover::before {
+  background: #ff854d;
+}
+
+[data-theme='dark'] .fmis-sidebar-sublink.active {
+  background: rgba(252, 105, 42, 0.18);
+  color: #ff854d;
+}
+
+[data-theme='dark'] .fmis-sidebar-sublink.active::before {
+  background: #ff854d;
+}
+
+[data-theme='dark'] .fmis-sidebar-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .fmis-sidebar-logout-btn {
+  color: #f87171;
+}
+
+[data-theme='dark'] .fmis-sidebar-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}

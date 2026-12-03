@@ -1,0 +1,40 @@
+.bg-f46627{
+    color: black;
+   text-decoration: none;
+  
+    border: none;
+   
+}
+.activate {
+   
+    color: white !important;
+    border-radius: 5px;
+    background-color: #b36848;
+    border: none;
+    transition:  0.6s ease-in-out;
+}
+.tot{
+    border: 1px solid black;
+    width: 100% ;
+   
+ 
+}
+.tops{
+    border: 2px solid #f46627;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-evenly;
+}
+.bars{
+    color:#000 !important;
+    height:350px !important; 
+    /* width:990px !important;  */
+    width:100% !important;
+    /* width: auto !important; */
+}
+ 
+.table th{
+background-color: #f46627;
+color: #fff;
+}
+

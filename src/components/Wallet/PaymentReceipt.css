@@ -1,0 +1,153 @@
+/* ==========================
+   PaymentReceipt.css
+   ========================== */
+
+/* ==========================
+   Outer container - page scroll
+   ========================== */
+.receipt-container {
+  min-height: 100vh;            /* Allow page to grow beyond the screen */
+  width: 100%;
+  overflow-y: auto;             /* Enable vertical scrolling */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f8f9fa;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Give a small fallback scrollbar for Firefox */
+.receipt-container {
+  scrollbar-width: thin;        /* Firefox */
+  scrollbar-color: #888 #e9ecef;
+}
+
+/* ==========================
+   Card container
+   ========================== */
+.receipt-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 40px;
+  width: 420px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  margin: 20px 0;               /* Important for scroll spacing */
+  box-sizing: border-box;
+  /* Optional: make card internally scrollable if needed
+     max-height: calc(100vh - 60px);
+     overflow-y: auto;
+  */
+}
+
+/* If you enable internal card scrolling, style its scrollbar too */
+.receipt-card::-webkit-scrollbar {
+  width: 8px;
+}
+.receipt-card::-webkit-scrollbar-track {
+  background: #f1f3f5;
+  border-radius: 8px;
+}
+.receipt-card::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+  border-radius: 8px;
+}
+.receipt-card::-webkit-scrollbar-thumb:hover {
+  background: #9b9b9b;
+}
+
+/* ==========================
+   WebKit scrollbar (page / outer container)
+   Chrome, Edge, Opera, Safari
+   ========================== */
+
+.receipt-container::-webkit-scrollbar {
+  width: 12px;                  /* scrollbar width */
+  height: 12px;                 /* horizontal scrollbar height if appears */
+}
+
+/* Track */
+.receipt-container::-webkit-scrollbar-track {
+  background: #e9ecef;          /* track color */
+  border-radius: 12px;
+  margin: 8px 0;                /* optional spacing */
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.03);
+}
+
+/* Thumb */
+.receipt-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b8b8b, #6e6e6e); /* subtle gradient */
+  border-radius: 12px;
+  border: 3px solid #e9ecef;    /* creates padding between thumb and track */
+  min-height: 40px;
+  transition: background 0.2s ease, transform 0.08s ease;
+}
+
+/* Thumb hover */
+.receipt-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6e6e6e, #4f4f4f);
+  transform: translateX(0);     /* small hover hint possible */
+}
+
+/* Thumb active (when pressed) */
+.receipt-container::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #4f4f4f, #333333);
+}
+
+/* Optional: corner (where horizontal + vertical meet) */
+.receipt-container::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ==========================
+   Content styles
+   ========================== */
+.receipt-details {
+  text-align: left;
+  margin-top: 20px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.receipt-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.receipt-status {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+.receipt-status.success { color: green; }
+.receipt-status.failed { color: red; }
+
+.receipt-error { color: red; margin-top: 10px; }
+.receipt-loading { text-align: center; color: #555; margin-top: 10px; }
+
+/* Button */
+.receipt-button {
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.receipt-button:hover { background: #0056b3; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .receipt-card { width: 92%; padding: 24px; }
+}
+.status-table-header {
+  background-color: #fc692a !important;
+  color: #fff !important;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
